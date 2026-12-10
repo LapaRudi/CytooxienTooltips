@@ -1,11 +1,13 @@
 package de.laparudi.tooltips.util;
 
-import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import de.laparudi.tooltips.Language;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 
 import java.text.NumberFormat;
@@ -179,34 +181,9 @@ public class LoreUtils {
                 .append(Component.literal(")").withColor(0xFFD3D3D3));
     }
 
-    public static List<Component> formatFishingTrophy(final CompoundTag tag) {
-        final long date = tag.getLong("treasurechestitems:fishing.fishing_cup_big_fish_contest_date").orElse(0L);
+    public static Component formatFishingTrophy(final CompoundTag tag) {
         final String fish = tag.getString("treasurechestitems:fishing.fishing_cup_big_fish_contest_fish").orElse("");
-        final int points = tag.getInt("treasurechestitems:fishing.fishing_cup_big_fish_points_earned").orElse(0);
-        final String winnerJson = tag.getString("treasurechestitems:fishing.fishing_cup_big_fish_winner").orElse("");
-
-        String player = "Unbekannt";
-        int playerColor = 0xFF9BA3AC;
-
-        if (!winnerJson.isEmpty()) {
-            try {
-                final JsonObject obj = JsonParser.parseString(winnerJson).getAsJsonObject();
-                player = obj.get("text").getAsString();
-
-                if (obj.has("color")) {
-                    playerColor = Integer.parseInt(obj.get("color").getAsString().replace("#", ""), 16);
-                }
-                
-            } catch (final IllegalStateException exception) {
-                return null;
-            }
-        }
-        
-        return List.of(formatCustomTag(Language.get("tag.details"), false).withColor(0xFF3272D3),
-                Component.literal(" ● " + Language.get("fishing_trophy.winner") + ": ").append(Component.literal(player).withColor(playerColor)),
-                Component.literal(" ● " + Language.get("fishing_trophy.date") + ": ").append(Component.literal(formatTimestamp(date)).withColor(0xFFFBECAB)),
-                Component.literal(" ● " + Language.get("fishing_trophy.fish") + ": ").append(Component.literal(Language.get("fish." + fish)).withColor(0xFFFBECAB)),
-                Component.literal(" ● " + Language.get("fishing_trophy.points") + ": ").append(Component.literal(String.valueOf(points)).withColor(0xFFFBECAB)));
+        return Component.literal(" ● " + Language.get("fishing_trophy.fish") + ": ").append(Component.literal(Language.get("fish." + fish)).withColor(0xFFFBECAB));
     }
     
     public static int findEmptyLine(final List<Component> lore, final int emptyLines) {

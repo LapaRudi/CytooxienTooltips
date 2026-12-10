@@ -2,6 +2,7 @@ package de.laparudi.tooltips.listener;
 
 import de.laparudi.tooltips.CytooxienTooltips;
 import de.laparudi.tooltips.Language;
+import de.laparudi.tooltips.config.CxnConfig;
 import de.laparudi.tooltips.exclusive.Registry;
 import de.laparudi.tooltips.util.LoreUtils;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
@@ -121,19 +122,13 @@ public class ItemTooltipListener {
                     }
 
                 } else if (specialItem.equals("fishing.fishing_cup_big_fish")) {
-                    final List<Component> trophyLore = LoreUtils.formatFishingTrophy(bukkitCompound);
-                    
-                    if (trophyLore != null) {
-                        lines.remove(defaultEmptyLine + 1);
-                        lines.remove(defaultEmptyLine);
-                        lines.addAll(defaultEmptyLine, trophyLore);
-                    }
+                    lines.add(LoreUtils.formatFishingTrophy(bukkitCompound));
 
                 } else if (specialItem.equals("money_pouch")) {
                     lines.add(secondEmptyLine, LoreUtils.formatMoneyPouch(bukkitCompound));
                 }
 
-                if (CytooxienTooltips.debug) {
+                if (CxnConfig.debug()) {
                     lines.add(Component.empty());
                     lines.add(Component.literal(Language.get("model_data.name") + ": ").withColor(0xFF39FF14)
                             .append(Component.literal(idDisplay).withColor(0xFFD81E5B)));
@@ -145,7 +140,7 @@ public class ItemTooltipListener {
                 }
             }
 
-            if (CytooxienTooltips.debug) {
+            if (CxnConfig.debug()) {
                 lines.add(Component.empty());
                 lines.add(Component.literal(Language.get("model_data.name") + ": ").withColor(0xFF39FF14).append(Component.literal(idDisplay).withColor(0xFFD81E5B)));
             }
