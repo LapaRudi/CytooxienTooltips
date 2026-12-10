@@ -2,10 +2,12 @@ package de.laparudi.tooltips.listener;
 
 import de.laparudi.tooltips.CytooxienTooltips;
 import de.laparudi.tooltips.Language;
+import de.laparudi.tooltips.config.CxnConfig;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.net.InetSocketAddress;
@@ -69,6 +71,10 @@ public class JoinListener {
         
         for (final LanguageIdentifier identifier : identifiers) {
             if (inventory.getItem(identifier.slot()).getDisplayName().getString().contains(identifier.itemName())) {
+                if (CxnConfig.debug()) {
+                    client.player.sendSystemMessage(Component.literal("[CXN Tooltips] Debug | Language detected: " + identifier.lang()));
+                }
+
                 return identifier.lang();
             }
         }

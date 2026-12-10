@@ -51,8 +51,25 @@
   "fish.ocean_sun_fish": "Mondfisch",
   "fish.sea_horse": "Seepferdchen",
   "fish.napoleonfish": "Napoleonfisch",
+  "fish.shrimp": "Garnele",
+  "fish.koi": "Koi",
+  "fish.octopus": "Oktopus",
+  "fish.shark": "Hai",
+  "fish.catfish": "Wels",
+  "fish.drowned_fish": "Ertrunkener Fisch",
+  "fish.skeleton_fish": "Skelettfisch",
+  "fish.slime_fish": "Schleimfisch",
 
-  "debug.display": "Debug-Modus",
-  "debug.on": "AN",
-  "debug.off": "AUS"
+  "settings.general": "Alle gemein",
+  "settings.chat": "Nachrichtenaustausch",
+  "settings.hide_ads": "Keine Reklame",
+  "settings.hide_ads.description": "Reklame von anderen Nutzern werden im Chat nicht geltend gemacht.",
+  "settings.hide_auctions": "Flohmarkt verbieten",
+  "settings.hide_auctions.description": "Keine Mitteilung mehr, wenn jemand etwas auf dem Flohmarkt verkauft.",
+  "settings.debug_mode": "Debugmodus",
+  "settings.debug_mode.description": "rock me amadeus",
+  "settings.flying_gifts": "Schwebendes Präsent Benachrichtigung",
+  "settings.flying_gifts.description": "Erhalte eine Benachrichtigung im Chat, sobald ein schwebendes Präsent auf deiner Insel erscheint. (Kalte Jahreszeit Event)",
+
+  "event.flying_gifts.notification": "Ein schwebendes Präsent ist auf deiner Insel erschienen!"
 }

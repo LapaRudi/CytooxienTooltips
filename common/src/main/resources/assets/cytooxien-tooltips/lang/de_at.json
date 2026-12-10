@@ -51,10 +51,27 @@
   "fish.ocean_sun_fish": "Mondfisch",
   "fish.sea_horse": "Seepferdchen",
   "fish.napoleonfish": "Napoleonfisch",
+  "fish.shrimp": "Garnele",
+  "fish.koi": "Koi",
+  "fish.octopus": "Oktopus",
+  "fish.shark": "Hai",
+  "fish.catfish": "Wels",
+  "fish.drowned_fish": "Ertrunkener Fisch",
+  "fish.skeleton_fish": "Skelettfisch",
+  "fish.slime_fish": "Schleimfisch",
 
-  "debug.display": "Debug-Modus",
-  "debug.on": "AN",
-  "debug.off": "AUS",
+  "settings.general": "Allgemein",
+  "settings.chat": "Chat",
+  "settings.hide_ads": "Werbung ausblenden",
+  "settings.hide_ads.description": "Werbungen von anderen Spielern werden im Chat ausgeblendet.",
+  "settings.hide_auctions": "Auktionen ausblenden",
+  "settings.hide_auctions.description": "Blendet die Chatnachricht aus, wenn ein Spieler etwas zur Auktion freigibt.",
+  "settings.debug_mode": "Debugmodus",
+  "settings.debug_mode.description": "Zeigt Debug-Informationen an. (Für Testzwecke)",
+  "settings.flying_gifts": "Fliegendes Geschenk Benachrichtigung",
+  "settings.flying_gifts.description": "Erhalte eine Benachrichtigung im Chat, sobald ein fliegendes Geschenk auf deiner Insel erscheint. (Winter Event)",
+
+  "event.flying_gifts.notification": "Ein fliegendes Geschenk ist auf deiner Insel erschienen!",
 
   "modmenu.descriptionTranslation.cytooxien-tooltips": "Erweiterte Item-Beschreibungen auf Cytooxien"
 }

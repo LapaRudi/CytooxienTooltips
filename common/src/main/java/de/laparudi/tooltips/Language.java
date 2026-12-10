@@ -3,16 +3,23 @@ package de.laparudi.tooltips;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import de.laparudi.tooltips.exclusive.Registry;
+import lombok.Getter;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 public class Language {
-    
-    private static String current = "en_us";
+
+    private static @Getter String current = "en_us";
     private static final Map<String, Map<String, String>> translations = new HashMap<>();
 
     private static final Gson gson = new Gson();
@@ -44,6 +51,10 @@ public class Language {
         final String translation = translations.get(current).get(key);
         return (translation == null || translation.isBlank()) ? defaultTranslation : translation;
     }
+
+    public static MutableComponent getComponent(final String key) {
+        return Component.literal(get(key)).copy();
+    }
     
     public static void setCurrent(final String lang) {
         if (lang == null || lang.isBlank()) return;
@@ -51,15 +62,19 @@ public class Language {
         Registry.load();
     }
 
-    public static String getCurrent() {
-        return current;
-    }
-    
     public static Locale getLocale() {
         return switch (current) {
             case "en_us" -> Locale.US;
             case "fr_fr" -> Locale.FRANCE;
             default -> Locale.GERMANY;
         };
+    }
+
+    public static MutableComponent skyblockPrefix() {
+        return Component.empty()
+                .append(Component.literal("[").withStyle(ChatFormatting.DARK_GRAY))
+                .append(Component.literal("Skyblock").withStyle(ChatFormatting.GOLD))
+                .append(Component.literal("] ").withStyle(ChatFormatting.DARK_GRAY))
+                .copy();
     }
 }

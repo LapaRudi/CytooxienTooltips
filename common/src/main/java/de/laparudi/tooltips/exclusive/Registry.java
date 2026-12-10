@@ -14,9 +14,10 @@ public class Registry {
 
     public static void load() {
         items.clear();
-        
+
         // Collection
         registerMulti(1100685, 5, Event.COLLECTION); // Goldene Plüschis
+        registerMulti(1101300, 5, Event.COLLECTION); // Goldene Plüschis #2
         registerMulti(1100690, 5, Event.COLLECTION); // Adventskranz
         registerMulti(1100710, 2, Event.COLLECTION); // Ofen Lore
         register(1100775, Event.COLLECTION); // Bushaltestelle
@@ -124,6 +125,11 @@ public class Registry {
         // Halloween 2026
         registerMulti(1101278, 2, Event.HALLOWEEN, 2026); // Kürbishut, Creeper-Kürbis
         registerMulti(1101281, 2, Event.HALLOWEEN, 2026); // Franks Wagen, Frankenstein-Maske
+
+        // Christmas 2026
+        registerMulti(1101296, 4, Event.CHRISTMAS_ROD, 2026); // Plushies (Hexe, Witherskelett, Happy-Ghast, Enderdrache)
+        registerMulti(1101284, 2, Event.CHRISTMAS, 2026); // Minion (Kamin), Schneemann (Fett)
+        register(1101306, Event.CHRISTMAS, 2026); // Schneemannhut
     }
     
     private static void registerMulti(int startID, final int totalAmount, final Item item, final Event event, final int year) {

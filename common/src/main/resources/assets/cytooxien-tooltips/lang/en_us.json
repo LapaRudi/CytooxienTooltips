@@ -52,10 +52,27 @@
   "fish.ocean_sun_fish": "Ocean Sunfish",
   "fish.sea_horse": "Seahorse",
   "fish.napoleonfish": "Napoleonfish",
-  
-  "debug.display": "Debug Mode",
-  "debug.on": "ON",
-  "debug.off": "OFF",
+  "fish.shrimp": "Shrimp",
+  "fish.koi": "Koi",
+  "fish.octopus": "Octopus",
+  "fish.shark": "Shark",
+  "fish.catfish": "Catfish",
+  "fish.drowned_fish": "Drowned Fish",
+  "fish.skeleton_fish": "Skeleton Fish",
+  "fish.slime_fish": "Slime Fish",
+
+  "settings.general": "General",
+  "settings.chat": "Chat",
+  "settings.hide_ads": "Hide Ads",
+  "settings.hide_ads.description": "Hide ads from other players in chat.",
+  "settings.hide_auctions": "Hide Auctions",
+  "settings.hide_auctions.description": "Hides the chat message when a player puts an item up for auction",
+  "settings.debug_mode": "Debug Mode",
+  "settings.debug_mode.description": "Displays debug information. (For testing purposes)",
+  "settings.flying_gifts": "Flying Gift Notification",
+  "settings.flying_gifts.description": "Get a notification in your chat when a flying gift spawns on your island.",
+
+  "event.flying_gifts.notification": "A flying gift just spawned on your island!",
 
   "modmenu.descriptionTranslation.cytooxien-tooltips": "Extended item tooltips on Cytooxien"
 }
