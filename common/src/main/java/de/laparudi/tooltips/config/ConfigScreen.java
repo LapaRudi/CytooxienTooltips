@@ -39,7 +39,7 @@ public class ConfigScreen {
                         .option(Option.<Boolean>createBuilder()
                                 .name(Language.getComponent("settings.hide_auctions"))
                                 .description(OptionDescription.of(Language.getComponent("settings.hide_auctions.description")))
-                                .binding(true, config::isHideAuctions, newVal -> config.hideAuctions = newVal)
+                                .binding(false, config::isHideAuctions, newVal -> config.hideAuctions = newVal)
                                 .controller(BooleanControllerBuilder::create)
                                 .build())
 
