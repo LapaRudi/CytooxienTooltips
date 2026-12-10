@@ -3,7 +3,8 @@
 	"id": "cytooxien-tooltips",
 	"version": "${version}",
 	"name": "Cytooxien Tooltips",
-	"description": "Erweiterte Item-Beschreibungen auf Cytooxien",
+	"description": "Additional item tooltips on Cytooxien",
+	"accessWidener": "cytooxien-tooltips.classtweaker",
 	"authors": [
 		"LapaRudi"
 	],
@@ -11,7 +12,7 @@
 		"Harold_Sensemann"
 	],
 	"contact": {
-		"homepage": "https://cytooxien.de/",
+		"homepage": "https://cytooxien.net/",
 		"sources": "https://github.com/LapaRudi/CytooxienTooltips"
 	},
 	"license": "MIT",
@@ -20,6 +21,9 @@
 	"entrypoints": {
 		"client": [
 			"de.laparudi.tooltips.CytooxienTooltips"
+		],
+		"modmenu": [
+			"de.laparudi.tooltips.config.ModMenuIntegration"
 		]
 	},
 	"depends": {

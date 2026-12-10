@@ -1,0 +1,55 @@
+package de.laparudi.tooltips.config;
+
+import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
+import dev.isxander.yacl3.config.v2.api.SerialEntry;
+import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
+import lombok.Getter;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.resources.Identifier;
+
+public class CxnConfig {
+
+    public static ConfigClassHandler<CxnConfig> HANDLER = ConfigClassHandler.createBuilder(CxnConfig.class)
+            .id(Identifier.fromNamespaceAndPath("cytooxien_tooltips", "config"))
+            .serializer(config -> GsonConfigSerializerBuilder.create(config)
+                    .setPath(FabricLoader.getInstance().getConfigDir().resolve("cytooxien_tooltips.json5"))
+                    .setJson5(true)
+                    .build())
+            .build();
+
+    @SerialEntry @Getter
+    public boolean debug = false;
+
+    @SerialEntry @Getter
+    public boolean hideAds = false;
+
+    @SerialEntry @Getter
+    public boolean hideAuctions = false;
+
+    @SerialEntry @Getter
+    public boolean flyingGifts = true;
+
+    public static boolean debug() {
+        return HANDLER.instance().debug;
+    }
+
+    public static boolean hideAds() {
+        return HANDLER.instance().hideAds;
+    }
+
+    public static boolean hideAuctions() {
+        return HANDLER.instance().hideAuctions;
+    }
+
+    public static boolean flyingGifts() {
+        return HANDLER.instance().flyingGifts;
+    }
+
+    public void save() {
+        HANDLER.save();
+    }
+
+    public static CxnConfig get() {
+        return HANDLER.instance();
+    }
+}
