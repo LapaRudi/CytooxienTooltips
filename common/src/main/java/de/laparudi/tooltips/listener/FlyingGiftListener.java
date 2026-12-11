@@ -2,7 +2,6 @@ package de.laparudi.tooltips.listener;
 
 import de.laparudi.tooltips.Language;
 import de.laparudi.tooltips.config.CxnConfig;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
@@ -26,12 +25,6 @@ public class FlyingGiftListener {
     private static final Set<UUID> detectedBalloons = new HashSet<>();
 
     public static void register() {
-        ClientEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-            if (!CxnConfig.flyingGifts()) return;
-            if (!(entity instanceof Interaction interaction)) return;
-            checkNearbyDisplays(interaction);
-        });
-
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (!CxnConfig.flyingGifts()) return;
             final LocalPlayer player = client.player;
