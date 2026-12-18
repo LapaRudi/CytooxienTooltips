@@ -55,6 +55,10 @@ public class Language {
     public static MutableComponent getComponent(final String key) {
         return Component.literal(get(key)).copy();
     }
+
+    public static MutableComponent componentPrefix(final String key, final int color) {
+        return skyblockPrefix().append(getComponent(key).withColor(color));
+    }
     
     public static void setCurrent(final String lang) {
         if (lang == null || lang.isBlank()) return;

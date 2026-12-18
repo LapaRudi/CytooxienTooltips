@@ -21,5 +21,6 @@ public class CytooxienTooltips implements ClientModInitializer {
 		LanguageListener.register();
 		FlyingGiftListener.register();
 		ChatListener.register();
+		JunkChestListener.register();
 	}
 }

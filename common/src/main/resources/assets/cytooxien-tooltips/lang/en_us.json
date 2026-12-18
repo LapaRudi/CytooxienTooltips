@@ -24,6 +24,7 @@
   "generator.available_levels": "Available Levels",
   "spawner.spawns": "Capacity",
   "storagechest.items": "Items",
+  "junkchest_reminder.message": "You haven't opened your junk chest yet.",
   
   "turnip.age": "Age",
   "turnip.harvested": "Harvested on",
@@ -71,6 +72,10 @@
   "settings.debug_mode.description": "Displays debug information. (For testing purposes)",
   "settings.flying_gifts": "Flying Gift Notification",
   "settings.flying_gifts.description": "Get a notification in your chat when a flying gift spawns on your island.",
+  "settings.junkchest_reminder": "Junk Chest Reminder",
+  "settings.junkchest_reminder.description": "Reminds you when you haven't opened your junk chest yet.",
+  "settings.junkchest_reminder_delay": "Junk Chest Reminder Delay",
+  "settings.junkchest_reminder_delay.description": "Junk Chest Reminder delay in minutes.",
 
   "event.flying_gifts.notification": "A flying gift just spawned on your island!",
 

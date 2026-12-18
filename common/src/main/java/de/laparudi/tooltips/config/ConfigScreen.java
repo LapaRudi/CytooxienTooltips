@@ -5,7 +5,8 @@ import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
-import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
+import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -19,17 +20,31 @@ public class ConfigScreen {
                         .name(Language.getComponent("settings.general"))
 
                         .option(Option.<Boolean>createBuilder()
+                                .name(Language.getComponent("settings.junkchest_reminder"))
+                                .description(OptionDescription.of(Language.getComponent("settings.junkchest_reminder.description")))
+                                .binding(true, config::isJunkChestReminder, newVal -> config.junkChestReminder = newVal)
+                                .controller(TickBoxControllerBuilder::create)
+                                .build())
+
+                        .option(Option.<Integer>createBuilder()
+                                .name(Language.getComponent("settings.junkchest_reminder_delay"))
+                                .description(OptionDescription.of(Language.getComponent("settings.junkchest_reminder_delay.description")))
+                                .binding(30, () -> config.junkChestDelay, newVal -> config.junkChestDelay = newVal)
+                                .controller(option -> IntegerSliderControllerBuilder.create(option).range(5, 120).step(5))
+                                .build())
+
+                        .option(Option.<Boolean>createBuilder()
                                 .name(Language.getComponent("settings.flying_gifts"))
                                 .description(OptionDescription.of(Language.getComponent("settings.flying_gifts.description")))
                                 .binding(true, config::isFlyingGifts, newVal -> config.flyingGifts = newVal)
-                                .controller(BooleanControllerBuilder::create)
+                                .controller(TickBoxControllerBuilder::create)
                                 .build())
 
                         .option(Option.<Boolean>createBuilder()
                                 .name(Language.getComponent("settings.debug_mode"))
                                 .description(OptionDescription.of(Language.getComponent("settings.debug_mode.description")))
                                 .binding(false, config::isDebug, newVal -> config.debug = newVal)
-                                .controller(BooleanControllerBuilder::create)
+                                .controller(TickBoxControllerBuilder::create)
                                 .build())
                         .build())
 
@@ -40,14 +55,14 @@ public class ConfigScreen {
                                 .name(Language.getComponent("settings.hide_auctions"))
                                 .description(OptionDescription.of(Language.getComponent("settings.hide_auctions.description")))
                                 .binding(false, config::isHideAuctions, newVal -> config.hideAuctions = newVal)
-                                .controller(BooleanControllerBuilder::create)
+                                .controller(TickBoxControllerBuilder::create)
                                 .build())
 
                         .option(Option.<Boolean>createBuilder()
                                 .name(Language.getComponent("settings.hide_ads"))
                                 .description(OptionDescription.of(Language.getComponent("settings.hide_ads.description")))
                                 .binding(false, config::isHideAds, newVal -> config.hideAds = newVal)
-                                .controller(BooleanControllerBuilder::create)
+                                .controller(TickBoxControllerBuilder::create)
                                 .build())
                         .build())
 

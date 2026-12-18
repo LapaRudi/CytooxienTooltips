@@ -23,6 +23,7 @@
   "generator.available_levels": "Verfügbare Level",
   "spawner.spawns": "Verbleibende Einheiten",
   "storagechest.items": "Gegenstände",
+  "junkchest_reminder.message": "Du hast deine Mülltruhe noch nicht geöffnet.",
 
   "turnip.age": "Reifegrad",
   "turnip.harvested": "Erntezeitpunkt",
@@ -70,6 +71,10 @@
   "settings.debug_mode.description": "rock me amadeus",
   "settings.flying_gifts": "Schwebendes Präsent Benachrichtigung",
   "settings.flying_gifts.description": "Erhalte eine Benachrichtigung im Chat, sobald ein schwebendes Präsent auf deiner Insel erscheint. (Kalte Jahreszeit Event)",
+  "settings.junkchest_reminder": "Mülltruhe Erinnerung",
+  "settings.junkchest_reminder.description": "Erinnert dich, wenn du deine Mülltruhe noch nicht geöffnet hast.",
+  "settings.junkchest_reminder_delay": "Minütlicher Zeitintervall der Mülltruhen-Nachricht",
+  "settings.junkchest_reminder_delay.description": "Der Abstand in Minuten zwischen jeder Mülltruhen-Benachrichtigung",
 
   "event.flying_gifts.notification": "Ein schwebendes Präsent ist auf deiner Insel erschienen!"
 }

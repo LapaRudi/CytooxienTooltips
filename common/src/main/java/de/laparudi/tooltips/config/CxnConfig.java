@@ -7,6 +7,7 @@ import lombok.Getter;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
 
+@Getter
 public class CxnConfig {
 
     public static ConfigClassHandler<CxnConfig> HANDLER = ConfigClassHandler.createBuilder(CxnConfig.class)
@@ -17,33 +18,19 @@ public class CxnConfig {
                     .build())
             .build();
 
-    @SerialEntry @Getter
-    public boolean debug = false;
+    @SerialEntry @Getter public boolean debug = false;
+    @SerialEntry @Getter public boolean junkChestReminder = false;
+    @SerialEntry @Getter public int junkChestDelay = 45;
+    @SerialEntry @Getter public boolean hideAds = false;
+    @SerialEntry @Getter public boolean hideAuctions = false;
+    @SerialEntry @Getter public boolean flyingGifts = true;
 
-    @SerialEntry @Getter
-    public boolean hideAds = false;
-
-    @SerialEntry @Getter
-    public boolean hideAuctions = false;
-
-    @SerialEntry @Getter
-    public boolean flyingGifts = true;
-
-    public static boolean debug() {
-        return HANDLER.instance().debug;
-    }
-
-    public static boolean hideAds() {
-        return HANDLER.instance().hideAds;
-    }
-
-    public static boolean hideAuctions() {
-        return HANDLER.instance().hideAuctions;
-    }
-
-    public static boolean flyingGifts() {
-        return HANDLER.instance().flyingGifts;
-    }
+    public static boolean debug() { return HANDLER.instance().debug; }
+    public static boolean junkChestReminder() { return HANDLER.instance().junkChestReminder; }
+    public static int junkChestDelay() { return HANDLER.instance().junkChestDelay; }
+    public static boolean hideAds() { return HANDLER.instance().hideAds; }
+    public static boolean hideAuctions() { return HANDLER.instance().hideAuctions; }
+    public static boolean flyingGifts() { return HANDLER.instance().flyingGifts; }
 
     public void save() {
         HANDLER.save();

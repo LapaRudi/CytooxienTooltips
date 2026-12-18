@@ -23,6 +23,7 @@
   "generator.available_levels": "Verfügbare Level",
   "spawner.spawns": "Kapazität",
   "storagechest.items": "Gegenstände",
+  "junkchest_reminder.message": "Du hast deine Gerümpeltruhe noch nicht geöffnet.",
 
   "turnip.age": "Alter",
   "turnip.harvested": "Geerntet am",
@@ -70,6 +71,10 @@
   "settings.debug_mode.description": "Zeigt Debug-Informationen an. (Für Testzwecke)",
   "settings.flying_gifts": "Fliegendes Geschenk Benachrichtigung",
   "settings.flying_gifts.description": "Erhalte eine Benachrichtigung im Chat, sobald ein fliegendes Geschenk auf deiner Insel erscheint. (Winter Event)",
+  "settings.junkchest_reminder": "Gerümpeltruhe Erinnerung",
+  "settings.junkchest_reminder.description": "Erinnert dich, wenn du deine Gerümpeltruhe noch nicht geöffnet hast.",
+  "settings.junkchest_reminder_delay": "Intervall der Gerümpeltruhe Erinnerung",
+  "settings.junkchest_reminder_delay.description": "Der Abstand in Minuten zwischen jeder Gerümpeltruhen-Benachrichtigung",
 
   "event.flying_gifts.notification": "Ein fliegendes Geschenk ist auf deiner Insel erschienen!",
 
