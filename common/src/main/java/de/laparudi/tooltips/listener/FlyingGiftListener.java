@@ -4,6 +4,7 @@ import de.laparudi.tooltips.Language;
 import de.laparudi.tooltips.config.CxnConfig;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
@@ -22,6 +23,8 @@ import java.util.UUID;
 
 public class FlyingGiftListener {
 
+    private static int delay = 0;
+    private static boolean waiting = false;
     private static final Set<UUID> detectedBalloons = new HashSet<>();
 
     public static void register() {
@@ -30,22 +33,49 @@ public class FlyingGiftListener {
             final LocalPlayer player = client.player;
             if (player == null || client.getConnection() == null) return;
 
+            if (waiting) {
+                delay++;
+                if (delay >= 20) {
+                    waiting = false;
+                    delay = 0;
+                    findWaypoint(client);
+                }
+                return;
+            }
+
             client.getConnection().getWaypointManager().forEachWaypoint(player, waypoint -> {
+                if (waiting) return;
                 final UUID uuid = waypoint.id().left().orElse(null);
                 final String identifier = waypoint.icon().style.identifier().toShortString();
 
                 if (identifier.equals("cytooxien:balloon") && !detectedBalloons.contains(uuid)) {
-                    detectedBalloons.add(uuid);
-
-                    player.sendSystemMessage(Component.empty());
-                    player.sendSystemMessage(Language.skyblockPrefix()
-                            .append(Language.getComponent("event.flying_gifts.notification").withColor(0xFF06FF00))
-                            .append(Component.literal(" (").withStyle(ChatFormatting.DARK_GRAY))
-                            .append(Component.literal(getWaypointLocation(waypoint).toShortString()).withColor(0xFF50C878))
-                            .append(Component.literal(")").withStyle(ChatFormatting.DARK_GRAY)));
-                    player.sendSystemMessage(Component.empty());
+                    waiting = true;
                 }
             });
+        });
+    }
+
+    private static void findWaypoint(final Minecraft client) {
+        final LocalPlayer player = client.player;
+        if (player == null || client.getConnection() == null) return;
+
+        client.getConnection().getWaypointManager().forEachWaypoint(client.player, waypoint -> {
+            final UUID uuid = waypoint.id().left().orElse(null);
+            final String identifier = waypoint.icon().style.identifier().toShortString();
+            final Vec3i vector = getWaypointLocation(waypoint);
+            if (uuid == null || vector == null) return;
+
+            if (identifier.equals("cytooxien:balloon") && !detectedBalloons.contains(uuid)) {
+                detectedBalloons.add(uuid);
+
+                player.sendSystemMessage(Component.empty());
+                player.sendSystemMessage(Language.skyblockPrefix()
+                        .append(Language.getComponent("event.flying_gifts.notification").withColor(0xFF06FF00))
+                        .append(Component.literal(" (").withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.literal(vector.toShortString()).withColor(0xFF50C878))
+                        .append(Component.literal(")").withStyle(ChatFormatting.DARK_GRAY)));
+                player.sendSystemMessage(Component.empty());
+            }
         });
     }
 
