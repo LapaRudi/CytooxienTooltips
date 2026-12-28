@@ -22,14 +22,14 @@ public class ConfigScreen {
                         .option(Option.<Boolean>createBuilder()
                                 .name(Language.getComponent("settings.junkchest_reminder"))
                                 .description(OptionDescription.of(Language.getComponent("settings.junkchest_reminder.description")))
-                                .binding(true, config::isJunkChestReminder, newVal -> config.junkChestReminder = newVal)
+                                .binding(false, config::isJunkChestReminder, newVal -> config.junkChestReminder = newVal)
                                 .controller(TickBoxControllerBuilder::create)
                                 .build())
 
                         .option(Option.<Integer>createBuilder()
                                 .name(Language.getComponent("settings.junkchest_reminder_delay"))
                                 .description(OptionDescription.of(Language.getComponent("settings.junkchest_reminder_delay.description")))
-                                .binding(30, () -> config.junkChestDelay, newVal -> config.junkChestDelay = newVal)
+                                .binding(45, () -> config.junkChestDelay, newVal -> config.junkChestDelay = newVal)
                                 .controller(option -> IntegerSliderControllerBuilder.create(option).range(5, 120).step(5))
                                 .build())
 

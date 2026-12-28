@@ -1,6 +1,7 @@
 package de.laparudi.tooltips;
 
 import de.laparudi.tooltips.config.CxnConfig;
+import de.laparudi.tooltips.exclusive.Registry;
 import de.laparudi.tooltips.listener.*;
 import net.fabricmc.api.ClientModInitializer;
 import org.slf4j.Logger;
@@ -14,6 +15,7 @@ public class CytooxienTooltips implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		CxnConfig.HANDLER.load();
+		Registry.load();
 
 		ItemTooltipListener.register();
 		JoinListener.register();

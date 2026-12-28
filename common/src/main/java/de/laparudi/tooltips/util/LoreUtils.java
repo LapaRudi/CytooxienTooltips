@@ -23,7 +23,9 @@ import java.util.stream.IntStream;
 
 public class LoreUtils {
 
-    private static final NumberFormat numberInstance = NumberFormat.getNumberInstance(Language.getLocale());
+    private static NumberFormat numberInstance() {
+        return NumberFormat.getNumberInstance(Language.getLocale());
+    }
 
     private static String formatTimestamp(long timestamp) {
         final DateTimeFormatter formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT, FormatStyle.SHORT);
@@ -98,7 +100,7 @@ public class LoreUtils {
         final Component availableComponent = Component.literal(String.valueOf(generator.getAvailableLevels())).withColor(0xFFFBECAB);
 
         final Component priceComponent = Component.literal(formatDouble(generator.getPrice())).withColor(0xFFFBECAB);
-        final Component blocksComponent = Component.literal(numberInstance.format(generator.getBrokenBlocks())).withColor(0xFFFBECAB);
+        final Component blocksComponent = Component.literal(numberInstance().format(generator.getBrokenBlocks())).withColor(0xFFFBECAB);
 
         lore.addAll(List.of(
                 Component.empty(),
@@ -145,7 +147,7 @@ public class LoreUtils {
     }
 
     public static Component formatStorageChest(final MutableComponent currentLine, final int pages) {
-        final String count = numberInstance.format(pages * 1344L);
+        final String count = numberInstance().format(pages * 1344L);
         final String items = Language.get("storagechest.items");
 
         final Component itemCount = Component.literal(" (").withColor(0xFFD3D3D3)
@@ -175,14 +177,14 @@ public class LoreUtils {
         final int max = tag.getIntOr("treasurechestitems:money_pouch_max", 0);
 
         return Component.literal("(").withColor(0xFFD3D3D3)
-                .append(Component.literal(numberInstance.format(min)).withColor(0xFFFBECAB))
+                .append(Component.literal(numberInstance().format(min)).withColor(0xFFFBECAB))
                 .append(Component.literal(" - ").withColor(0xFFD3D3D3))
-                .append(Component.literal(numberInstance.format(max)).withColor(0xFFFBECAB))
+                .append(Component.literal(numberInstance().format(max)).withColor(0xFFFBECAB))
                 .append(Component.literal(")").withColor(0xFFD3D3D3));
     }
 
-    public static Component formatFishingTrophy(final CompoundTag tag) {
-        final String fish = tag.getString("treasurechestitems:fishing.fishing_cup_big_fish_contest_fish").orElse("");
+    public static Component formatFishingTrophy(final CompoundTag tag, final String specialItem) {
+        final String fish = tag.getString("treasurechestitems:" + specialItem + "_contest_fish").orElse("");
         return Component.literal(" ● " + Language.get("fishing_trophy.fish") + ": ").append(Component.literal(Language.get("fish." + fish)).withColor(0xFFFBECAB));
     }
     

@@ -44,7 +44,7 @@ public class Generator {
         };
 
         if (map == null) return 0.0;
-        return map.get(block).stream().limit(blockLevel).mapToDouble(Double::doubleValue).sum();
+        return map.getOrDefault(block, List.of()).stream().limit(blockLevel).mapToDouble(Double::doubleValue).sum();
     }
 
     public int getLevel() {

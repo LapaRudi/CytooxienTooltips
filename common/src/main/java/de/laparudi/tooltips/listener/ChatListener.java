@@ -26,7 +26,7 @@ public class ChatListener {
                 final String runCommand = getRunCommand(message);
                 if (runCommand == null) return true;
 
-                return !runCommand.startsWith("RunCommand[command=/ah");
+                return !runCommand.startsWith("/ah ");
             }
 
             return true;
@@ -49,10 +49,8 @@ public class ChatListener {
     }
 
     private static String getRunCommand(final Component component) {
-        final ClickEvent click = component.getStyle().getClickEvent();
-
-        if (click != null && click.action() == ClickEvent.Action.RUN_COMMAND) {
-            return click.toString();
+        if (component.getStyle().getClickEvent() instanceof ClickEvent.RunCommand(String command)) {
+            return command;
         }
 
         for (final Component sibling : component.getSiblings()) {

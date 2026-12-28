@@ -1,6 +1,6 @@
 package de.laparudi.tooltips.listener;
 
-import de.laparudi.tooltips.Language;
+import de.laparudi.tooltips.CytooxienTooltips;import de.laparudi.tooltips.Language;
 import de.laparudi.tooltips.config.CxnConfig;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -47,7 +47,7 @@ public class JunkChestListener {
 
     public static void register() {
         ClientEntityEvents.ENTITY_LOAD.register((entity, world) -> {
-            if (!CxnConfig.junkChestReminder() || !entity.blockPosition().equals(position)) return;
+            if (!CytooxienTooltips.cxn || !CxnConfig.junkChestReminder() || !entity.blockPosition().equals(position)) return;
 
             if (entity instanceof Display.TextDisplay) {
                 CompletableFuture.delayedExecutor(1, TimeUnit.SECONDS).execute(() -> {
@@ -57,7 +57,7 @@ public class JunkChestListener {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (!CxnConfig.junkChestReminder()) return;
+            if (!CytooxienTooltips.cxn || !CxnConfig.junkChestReminder()) return;
             final LocalPlayer player = client.player;
             if (client.level == null || player == null) return;
 
