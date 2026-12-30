@@ -72,7 +72,7 @@
   "settings.showitem_count": "[item] Anzahl",
   "settings.showitem_count.description": "Zeigt bei Items, die mit [item] im Chat geteilt werden, die Anzahl mit an.\n\n[Stein] → [32x Stein]",
   "settings.emoji_list": "Emoticon-Liste",
-  "settings.emoji_list.description": "Zeigt im Chat eine bewegliche Emoticon-Auswahl an.\n\nVerwende Maustaste 2 zum ausklappen und Maustaste 1 zum einfügen in den Chat.\n\n(Für Emoticons benötigst du einen Premium Rang)",
+  "settings.emoji_list.description": "Zeigt im Chat eine bewegliche Emoticon-Auswahl an.\n\nVerwende Maustaste 1 zum ausklappen und Maustaste 2 zum verschieben.\n\n(Für Emoticons benötigst du einen Premium Rang)",
 
   "settings.debug_mode": "Debugmodus",
   "settings.debug_mode.description": "ihr glaubt ihr habt scheiße erlebt? ich hab bonaqa bestellt und adello kommt an.",

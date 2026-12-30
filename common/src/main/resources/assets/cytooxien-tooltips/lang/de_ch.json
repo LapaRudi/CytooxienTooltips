@@ -72,7 +72,7 @@
   "settings.showitem_count": "[item] Anzahl",
   "settings.showitem_count.description": "Zeigt bei Items, die mit [item] im Chat geteilt werden, die Anzahl mit an.\n\n[Stein] → [32x Stein]",
   "settings.emoji_list": "Emoji-Liste",
-  "settings.emoji_list.description": "Zeigt im Chat eine bewegliche Emoji-Auswahl an.\n\nVerwende Rechtsklick zum ausklappen und Linksklick zum einfügen in den Chat.\n\n(Für Emojis benötigst du einen Premium Rang)",
+  "settings.emoji_list.description": "Zeigt im Chat eine bewegliche Emoji-Auswahl an.\n\nVerwende Linksklick zum ausklappen und Rechtsklick zum verschieben.\n\n(Für Emojis benötigst du einen Premium Rang)",
 
   "settings.debug_mode": "Debugmodus",
   "settings.debug_mode.description": "Zeigt Debug-Informationen an. (Für Testzwecke)",

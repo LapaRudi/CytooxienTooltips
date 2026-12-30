@@ -71,7 +71,7 @@
   "settings.hide_auctions": "Hide Auctions",
   "settings.hide_auctions.description": "Hides the chat message when a player puts an item up for auction.",
   "settings.emoji_list": "Emoji List",
-  "settings.emoji_list.description": "Adds a movable emoji selection to the chat.\n\nRight-click to open the emoji list, left-click to insert into chat.\n\n(You need a premium rank to use Emojis)",
+  "settings.emoji_list.description": "Adds a movable emoji selection to the chat.\n\nLeft-click to open the emoji list, right-click to move the button.\n\n(You need a premium rank to use Emojis)",
   "settings.showitem_count": "Show Item Count",
   "settings.showitem_count.description": "Shows the amount of items shared in chat using [item].\n\n[Stone] → [32x Stone]",
 
