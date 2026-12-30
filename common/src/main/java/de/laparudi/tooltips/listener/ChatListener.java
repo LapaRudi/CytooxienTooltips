@@ -1,26 +1,42 @@
 package de.laparudi.tooltips.listener;
 
+import de.laparudi.tooltips.CytooxienTooltips;
 import de.laparudi.tooltips.config.CxnConfig;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
-import net.minecraft.network.chat.ClickEvent;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ChatListener {
 
     public static void register() {
         ClientReceiveMessageEvents.ALLOW_CHAT.register((message, playerChatMessage, sender, boundChatType, timeStamp) -> {
+            if (!CytooxienTooltips.cxn) return true;
             final String text = message.getString();
 
-            if (CxnConfig.hideAds()) {
-                return !text.startsWith("\uE381") || !text.contains("\uE212") || !text.endsWith(")");
+            if (CxnConfig.hideAds() && text.startsWith("\uE381") && text.contains("\uE212") && text.endsWith(")")) {
+                return false;
+            }
+
+            if (CxnConfig.showItemCount()) {
+                final Component modified = addItemCount(message);
+                if (modified == message) return true;
+
+                final LocalPlayer player = Minecraft.getInstance().player;
+                if (player == null) return true;
+
+                player.sendSystemMessage(modified);
+                return false;
             }
 
             return true;
         });
 
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
-            if (!CxnConfig.hideAuctions()) return true;
+            if (!CytooxienTooltips.cxn || !CxnConfig.hideAuctions()) return true;
 
             if (message.getString().contains("[Skyblock]") && hasItemHover(message)) {
                 final String runCommand = getRunCommand(message);
@@ -31,6 +47,48 @@ public class ChatListener {
 
             return true;
         });
+    }
+
+    private static List<Component> toFlatList(final Component message) {
+        final List<Component> parts = new ArrayList<>();
+        final StringBuilder text = new StringBuilder();
+        final Style[] current = {Style.EMPTY};
+
+        message.getVisualOrderText().accept((index, style, codePoint) -> {
+            if (!style.equals(current[0]) && !text.isEmpty()) {
+                parts.add(Component.literal(text.toString()).setStyle(current[0]));
+                text.setLength(0);
+            }
+            current[0] = style;
+            text.appendCodePoint(codePoint);
+            return true;
+        });
+
+        if (!text.isEmpty()) parts.add(Component.literal(text.toString()).setStyle(current[0]));
+        return parts;
+    }
+
+    private static Component addItemCount(final Component message) {
+        final MutableComponent result = Component.empty();
+        HoverEvent previous = null;
+        boolean changed = false;
+
+        for (final Component part : toFlatList(message)) {
+            final HoverEvent hover = part.getStyle().getHoverEvent();
+
+            if (hover instanceof HoverEvent.ShowItem show && !hover.equals(previous) && show.item().count() > 1) {
+                final StringBuilder text = new StringBuilder(part.getString());
+                text.insert(text.indexOf("[") + 1, show.item().count() + "x ");
+                result.append(Component.literal(text.toString()).setStyle(part.getStyle()));
+                changed = true;
+
+            } else {
+                result.append(part);
+            }
+            previous = hover;
+        }
+
+        return changed ? result : message;
     }
 
     private static boolean hasItemHover(final Component component) {

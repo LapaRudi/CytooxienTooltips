@@ -63,20 +63,27 @@
 
   "settings.general": "Allgemein",
   "settings.chat": "Chat",
+  "settings.event": "Event",
+
   "settings.hide_ads": "Werbung ausblenden",
   "settings.hide_ads.description": "Werbungen von anderen Spielern werden im Chat ausgeblendet.",
   "settings.hide_auctions": "Auktionen ausblenden",
   "settings.hide_auctions.description": "Blendet die Chatnachricht aus, wenn ein Spieler etwas zur Auktion freigibt.",
+  "settings.showitem_count": "[item] Anzahl",
+  "settings.showitem_count.description": "Zeigt bei Items, die mit [item] im Chat geteilt werden, die Anzahl mit an.\n\n[Stein] → [32x Stein]",
+  "settings.emoji_list": "Emoji-Liste",
+  "settings.emoji_list.description": "Zeigt im Chat eine bewegliche Emoji-Auswahl an.\n\nVerwende Rechtsklick zum ausklappen und Linksklick zum einfügen in den Chat.\n\n(Für Emojis benötigst du einen Premium Rang)",
+
   "settings.debug_mode": "Debugmodus",
   "settings.debug_mode.description": "Zeigt Debug-Informationen an. (Für Testzwecke)",
-  "settings.flying_gifts": "Fliegendes Geschenk Benachrichtigung",
-  "settings.flying_gifts.description": "Erhalte eine Benachrichtigung im Chat, sobald ein fliegendes Geschenk auf deiner Insel erscheint. (Winter Event)",
   "settings.junkchest_reminder": "Gerümpeltruhe Erinnerung",
   "settings.junkchest_reminder.description": "Erinnert dich, wenn du deine Gerümpeltruhe noch nicht geöffnet hast.",
-  "settings.junkchest_reminder_delay": "Intervall der Gerümpeltruhe Erinnerung",
+  "settings.junkchest_reminder_delay": "Gerümpeltruhe Intervall ",
   "settings.junkchest_reminder_delay.description": "Der Abstand in Minuten zwischen jeder Gerümpeltruhen-Benachrichtigung",
 
-  "event.flying_gifts.notification": "Ein fliegendes Geschenk ist auf deiner Insel erschienen!",
+  "settings.flying_gifts": "Fliegendes Geschenk Benachrichtigung",
+  "settings.flying_gifts.description": "Erhalte eine Benachrichtigung im Chat, sobald ein fliegendes Geschenk auf deiner Insel erscheint. (Winter Event)",
 
+  "event.flying_gifts.notification": "Ein fliegendes Geschenk ist auf deiner Insel erschienen!",
   "modmenu.descriptionTranslation.cytooxien-tooltips": "Erweiterte Item-Beschreibungen auf Cytooxien"
 }

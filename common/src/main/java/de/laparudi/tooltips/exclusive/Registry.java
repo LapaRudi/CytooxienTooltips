@@ -103,7 +103,10 @@ public class Registry {
         // Christmas 2025
         register(1101076, Event.CHRISTMAS, 2025); // Schneekugel-Minion (Schneemann)
         registerMulti(1101097, 3, Event.CHRISTMAS_ROD, 2025); // Großwächter, Fahrender-Händler, Skelettpferd
-        
+
+        // New Year 2026
+        register(1101117, Event.NEW_YEAR, 2026); // Hut
+
         // Valentines Day 2026
         register(1101123, Event.VALENTINES_DAY, 2026); // Balancierender-Creeper-Statue
         
@@ -130,6 +133,10 @@ public class Registry {
         registerMulti(1101296, 4, Event.CHRISTMAS_ROD, 2026); // Plushies (Hexe, Witherskelett, Happy-Ghast, Enderdrache)
         registerMulti(1101284, 2, Event.CHRISTMAS, 2026); // Minion (Kamin), Schneemann (Fett)
         register(1101306, Event.CHRISTMAS, 2026); // Schneemannhut
+
+        // New Year 2027
+        register(1101319, Event.NEW_YEAR, 2027); // Neujahrs-Ballons
+        register(1101324, Event.NEW_YEAR, 2027); // Neujahrs-Hut
     }
     
     private static void registerMulti(int startID, final int totalAmount, final Item item, final Event event, final int year) {

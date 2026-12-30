@@ -3,6 +3,7 @@ package de.laparudi.tooltips;
 import de.laparudi.tooltips.config.CxnConfig;
 import de.laparudi.tooltips.exclusive.Registry;
 import de.laparudi.tooltips.listener.*;
+import de.laparudi.tooltips.util.EmojiList;
 import net.fabricmc.api.ClientModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,5 +25,6 @@ public class CytooxienTooltips implements ClientModInitializer {
 		FlyingGiftListener.register();
 		ChatListener.register();
 		JunkChestListener.register();
+		EmojiList.register();
 	}
 }

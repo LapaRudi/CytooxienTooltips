@@ -23,14 +23,21 @@ public class CxnConfig {
     @SerialEntry @Getter public int junkChestDelay = 45;
     @SerialEntry @Getter public boolean hideAds = false;
     @SerialEntry @Getter public boolean hideAuctions = false;
+    @SerialEntry @Getter public boolean emojiList = true;
     @SerialEntry @Getter public boolean flyingGifts = true;
+    @SerialEntry @Getter public boolean showItemCount = false;
+
+    @SerialEntry @Getter public int emojiButtonX = 4;
+    @SerialEntry @Getter public int emojiButtonY = 40;
 
     public static boolean debug() { return HANDLER.instance().debug; }
     public static boolean junkChestReminder() { return HANDLER.instance().junkChestReminder; }
     public static int junkChestDelay() { return HANDLER.instance().junkChestDelay; }
     public static boolean hideAds() { return HANDLER.instance().hideAds; }
     public static boolean hideAuctions() { return HANDLER.instance().hideAuctions; }
+    public static boolean emojiList() { return HANDLER.instance().emojiList; }
     public static boolean flyingGifts() { return HANDLER.instance().flyingGifts; }
+    public static boolean showItemCount() { return HANDLER.instance().showItemCount; }
 
     public void save() {
         HANDLER.save();

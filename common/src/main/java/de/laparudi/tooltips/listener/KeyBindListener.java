@@ -12,7 +12,7 @@ public class KeyBindListener {
     private static KeyMapping debugToggleKey;
 
     public static void register() {
-        debugToggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("Cytooxien Tooltips Settings", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MISC));
+        debugToggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("Cytooxien Tooltips Settings", InputConstants.KEY_F9, KeyMapping.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
